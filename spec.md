@@ -8,7 +8,8 @@ A simple single-day queue page for small clinic reception staff and patients. It
 - Book a token with patient `name` and `phone` (R1, R2, R3)
 - Cancel a `waiting` token (R4)
 - Call the next `waiting` patient (R5)
-- Show all tokens with their status: `waiting`, `called`, or `cancelled`
+- Show all tokens with their status: `waiting`, `called`, or `cancelled`, with a **Cancel** button on each `waiting` token
+- Search tokens by `name`, `phone`, or `token` number (R11)
 - Show a clear message whenever an action is refused or nobody is waiting (R6)
 - Save and restore token data across page refreshes using `localStorage` (R7)
 
@@ -24,6 +25,7 @@ A simple single-day queue page for small clinic reception staff and patients. It
 - R8: When there are no booked tokens yet, the page shows a clear message (e.g. `"No bookings yet."`) instead of an empty list, so staff know the app is working properly.
 - R9: Patient name must not contain numbers (digits).
 - R10: Phone number must be exactly 11 digits (no letters or special characters).
+- R11: Staff can search the queue by patient name, phone number, or token number. Searching only filters what is shown on the page and does not change any saved tokens. If nothing matches, show `"No matching tokens found."`.
 
 ## Edge cases
 (What can go wrong? What should the app do then?)
@@ -45,3 +47,4 @@ A simple single-day queue page for small clinic reception staff and patients. It
 - Version 1: Complete initial spec based on `client-brief.md` (goal, features, rules R1–R7, edge cases, exclusions, and rejected ideas).
 - Version 2: Added R8 (show a clear `"No bookings yet."` message instead of an empty list when there are no patients).
 - Version 3: Added R9 (no numbers in patient name) and R10 (phone number must be exactly 11 digits with no letters or special characters).
+- Version 4: Added R11 (search tokens by name, phone, or token number) and clarified per-token Cancel button in Features.

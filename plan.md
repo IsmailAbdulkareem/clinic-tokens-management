@@ -2,10 +2,10 @@
 
 ## Files
 (What does each file do?)
-- `index.html`: The clinic token page structure (booking form, "Call next" button, status/error message area, and token list), loading `logic.js` and `ui.js` with normal `<script>` tags.
-- `style.css`: Clean, readable styling for the form, buttons, status badges (`waiting`, `called`, `cancelled`), and error messages.
-- `logic.js`: Pure business rules only (`createClinic`, `book`, `cancel`, `callNext`, `getTokens`), enforcing `R1`–`R6`. Does not touch the DOM or `localStorage`.
-- `ui.js`: Handles button/form events, validates UI input rules (`R9`: no numbers in name, `R10`: 11-digit phone with no letters/special characters), displays clear error/status messages (`R6`), renders the token list (or `"No bookings yet."` when empty, `R8`), and saves/loads tokens in `localStorage` (`R7`).
+- `index.html`: The clinic token page structure (booking form, "Call next" button, status/error message area, search bar, and token list), loading `logic.js` and `ui.js` with normal `<script>` tags.
+- `style.css`: Clean, readable styling for the form, buttons, search bar, status badges (`waiting`, `called`, `cancelled`), and error messages.
+- `logic.js`: Pure business rules only (`createClinic`, `book`, `cancel`, `callNext`, `getTokens`, `getEmptyMessage`), enforcing `R1`–`R6`, `R8`. Does not touch the DOM or `localStorage`.
+- `ui.js`: Handles button/form events, validates UI input rules (`R9`: no numbers in name, `R10`: 11-digit phone with no letters/special characters), filters the displayed queue via search (`R11`), displays clear error/status messages (`R6`), renders the token list with per-token `"Cancel"` buttons on `"waiting"` items (or `"No bookings yet."` when empty, `R8`), and saves/loads tokens in `localStorage` (`R7`).
 - `tests.html`, `test-tool.js`, `tests.js`: Existing test runner and tests `T1`–`T8` (unchanged).
 
 ## Data

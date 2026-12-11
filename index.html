@@ -1,8 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><title>Clinic Tokens</title></head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clinic Tokens</title>
+  <link rel="stylesheet" href="style.css">
+</head>
 <body>
-  <h1>Clinic Tokens</h1>
-  <p>Not built yet. Write the specs first.</p>
+  <main class="container">
+    <header class="header">
+      <h1>Clinic Tokens</h1>
+      <p class="subtitle">Single-day patient queue</p>
+    </header>
+
+    <section class="card">
+      <form id="booking-form" class="booking-form" novalidate>
+        <div class="field">
+          <label for="patient-name">Patient Name</label>
+          <input id="patient-name" type="text" placeholder="Enter patient name" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="patient-phone">Phone Number (11 digits)</label>
+          <input id="patient-phone" type="tel" placeholder="03001234567" maxlength="11" autocomplete="tel">
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">Book Token</button>
+          <button type="button" id="call-next-btn" class="btn btn-secondary">Call Next</button>
+        </div>
+      </form>
+
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <h2>Queue</h2>
+      <form id="search-form" class="search-form" novalidate>
+        <input id="search-input" type="text" placeholder="Search by name, phone, or token #">
+        <button type="submit" id="search-btn" class="btn btn-primary">Search</button>
+        <button type="button" id="clear-search-btn" class="btn btn-clear">Clear</button>
+      </form>
+      <div id="token-list" class="token-list"></div>
+    </section>
+  </main>
+
+  <script src="logic.js"></script>
+  <script src="ui.js"></script>
 </body>
 </html>
