@@ -21,6 +21,9 @@ A simple single-day queue page for small clinic reception staff and patients. It
 - R5: “Call next” picks the lowest waiting token and marks it called.
 - R6: If something is refused, or nobody is waiting, nothing changes and the page shows a clear message.
 - R7: The data is still there after refreshing the page.
+- R8: When there are no booked tokens yet, the page shows a clear message (e.g. `"No bookings yet."`) instead of an empty list, so staff know the app is working properly.
+- R9: Patient name must not contain numbers (digits).
+- R10: Phone number must be exactly 11 digits (no letters or special characters).
 
 ## Edge cases
 (What can go wrong? What should the app do then?)
@@ -40,3 +43,5 @@ A simple single-day queue page for small clinic reception staff and patients. It
 
 ## Change log
 - Version 1: Complete initial spec based on `client-brief.md` (goal, features, rules R1–R7, edge cases, exclusions, and rejected ideas).
+- Version 2: Added R8 (show a clear `"No bookings yet."` message instead of an empty list when there are no patients).
+- Version 3: Added R9 (no numbers in patient name) and R10 (phone number must be exactly 11 digits with no letters or special characters).

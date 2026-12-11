@@ -29,4 +29,16 @@ test("T8 (R6) Nobody waiting gives a clear message", () => {
 });
 
 // MY TESTS (write these after the client change)
-// test("T9 (R8) ...", () => { ... });
+test("T9 (R8) Empty clinic shows 'No bookings yet.' message, and clears after booking", () => {
+  const c = clinic(0);
+  equal(c.getEmptyMessage(), "No bookings yet.", "Empty message");
+  accepted(c.book(p(1)));
+  equal(c.getEmptyMessage(), "", "Message after booking");
+});
+
+test("T10 (R1, R6) Blank name or phone is refused without creating a token", () => {
+  const c = clinic(0);
+  refused(c.book({ name: "   ", phone: "0300-1" }), "Blank name");
+  refused(c.book({ name: "Ali", phone: "   " }), "Blank phone");
+  equal(c.getTokens().length, 0, "Number of tokens");
+});

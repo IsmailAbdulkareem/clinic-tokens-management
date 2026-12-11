@@ -25,6 +25,13 @@
 
 ## My rules (add 3 to 5 of your own)
 Write rules about HOW AI should work, not new features.
--
--
--
+1. Understand Before Coding: Before making changes, explain what you are going to do and which files will be affected.
+
+2. Follow Existing Architecture: Do not unnecessarily change the project structure, rename functions, or modify existing working code.
+
+3. Test Every Change: After completing a task, run the relevant tests and fix any errors before marking the task as complete.
+
+4. No Unnecessary Code: Write simple, clean, readable code. Avoid unnecessary functions, duplicate logic, and complicated solutions.
+
+5. Explain Your Work: After completing each task, briefly explain what you changed, why you changed it, and whether all tests passed.
+

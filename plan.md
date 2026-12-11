@@ -5,7 +5,7 @@
 - `index.html`: The clinic token page structure (booking form, "Call next" button, status/error message area, and token list), loading `logic.js` and `ui.js` with normal `<script>` tags.
 - `style.css`: Clean, readable styling for the form, buttons, status badges (`waiting`, `called`, `cancelled`), and error messages.
 - `logic.js`: Pure business rules only (`createClinic`, `book`, `cancel`, `callNext`, `getTokens`), enforcing `R1`–`R6`. Does not touch the DOM or `localStorage`.
-- `ui.js`: Handles button/form events, displays clear error/status messages (`R6`), renders the token list, and saves/loads tokens in `localStorage` (`R7`).
+- `ui.js`: Handles button/form events, validates UI input rules (`R9`: no numbers in name, `R10`: 11-digit phone with no letters/special characters), displays clear error/status messages (`R6`), renders the token list (or `"No bookings yet."` when empty, `R8`), and saves/loads tokens in `localStorage` (`R7`).
 - `tests.html`, `test-tool.js`, `tests.js`: Existing test runner and tests `T1`–`T8` (unchanged).
 
 ## Data
@@ -22,7 +22,8 @@
 - `cancel(token)`: Follows `R4`, `R6` — finds the token, rejects if missing or not `"waiting"`, marks it `"cancelled"`, and returns `{ ok: true }` or `{ ok: false, error }`.
 - `callNext()`: Follows `R5`, `R6` — picks the lowest-numbered `"waiting"` token, marks it `"called"`, and returns `{ ok: true, token }` or `{ ok: false, error }` if nobody is waiting.
 - `getTokens()`: Returns a safe copy of all token objects (`[{ token, name, phone, status }]`) for rendering and saving (`R7`).
+- `getEmptyMessage()`: Follows `R8` — returns `"No bookings yet."` when there are no booked tokens, or `""` when at least one token exists.
 
 ## How we will test
-- Open `tests.html` in the browser and verify all given tests `T1`–`T8` pass (`R1`–`R6`).
+- Open `tests.html` in the browser and verify `T1`–`T8` plus `T9` (`R8`) and `T10` (`R1`, `R6`) all pass.
 - Manually test `index.html` in the browser: book patients, test blank inputs, duplicate waiting phone, 20-patient limit + cancellation, cancelling non-waiting tokens, calling next until empty, and refreshing the page to confirm `localStorage` persistence (`R1`–`R7`).
